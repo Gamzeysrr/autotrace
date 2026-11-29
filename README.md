@@ -73,9 +73,9 @@ A hash does **not** prove that a report was truthful when it was created. It pro
 
 ## Demo video
 
-[Watch “AutoTrace | Verify the Record” on HeyGen](https://app.heygen.com/videos/autotrace-verify-the-record-1eb0b82544c84fdca5b474380d37b740)
+[Watch the AutoTrace demo on YouTube](https://youtube.com/shorts/3Lo-F6VcJzM?si=SA92dHAoKQUSs_ZP)
 
-The hackathon submission checklist requests a publicly accessible video under three minutes on YouTube or Loom. This is the supplied HeyGen preview link; confirm that judges can open it without signing in, and publish a YouTube or Loom copy if the submission form requires one of those hosts.
+This YouTube Shorts link replaces the earlier HeyGen preview. Confirm that the video is publicly accessible to judges and meets the submission's three-minute limit.
 
 ## Architecture
 

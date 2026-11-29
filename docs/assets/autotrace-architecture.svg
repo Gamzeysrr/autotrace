@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="930" viewBox="0 0 1600 930" role="img" aria-labelledby="title desc">
+  <title id="title">AutoTrace on-chain and off-chain architecture</title>
+  <desc id="desc">Institution and buyer use the AutoTrace app. Phantom signs a report digest into the Anchor program on Solana Devnet. The Vercel API verifies the transaction through Devnet RPC and stores the report off-chain in Neon Postgres for VIN search.</desc>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#5268e8"/></marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#159570"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#d6851f"/></marker>
+    <style>
+      text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#17233d}.title{font-size:34px;font-weight:750}.sub{font-size:17px;fill:#586780}.label{font-size:13px;font-weight:800;letter-spacing:1.4px}.box-title{font-size:21px;font-weight:730}.body{font-size:15px;fill:#465570}.small{font-size:13px;fill:#526079}.edge{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.card{stroke-width:2}
+    </style>
+  </defs>
+  <rect width="1600" height="930" rx="24" fill="#f6f8fc"/>
+  <text x="64" y="74" class="title">AutoTrace · on-chain and off-chain architecture</text>
+  <text x="64" y="108" class="sub">Report content stays in the app database; Solana stores a verifiable integrity proof.</text>
+  <rect x="38" y="138" width="978" height="715" rx="22" fill="#fff" stroke="#dce3ef" stroke-width="2"/>
+  <text x="64" y="177" class="label" fill="#5268e8">OFF-CHAIN · APP AND DATABASE</text>
+  <rect x="1040" y="138" width="522" height="715" rx="22" fill="#f0f3ff" stroke="#cbd4ff" stroke-width="2"/>
+  <text x="1068" y="177" class="label" fill="#5268e8">ON-CHAIN · SOLANA DEVNET</text>
+
+  <g>
+    <rect class="card" x="78" y="235" width="245" height="126" rx="18" fill="#f7f8ff" stroke="#9ba9fa"/>
+    <text x="104" y="276" class="box-title">Authorized institution</text>
+    <text x="104" y="307" class="body">Approved demo account</text>
+    <text x="104" y="333" class="small">Creates a sourced report draft</text>
+  </g>
+  <g>
+    <rect class="card" x="405" y="250" width="270" height="162" rx="18" fill="#eef1ff" stroke="#5268e8"/>
+    <text x="431" y="292" class="box-title">AutoTrace web app</text>
+    <text x="431" y="324" class="body">Builds salted SHA-256 digest</text>
+    <text x="431" y="350" class="body">Keeps VIN and report off-chain</text>
+    <text x="431" y="379" class="small">Phantom signs the program transaction</text>
+  </g>
+  <g>
+    <rect class="card" x="748" y="218" width="228" height="128" rx="18" fill="#fff8ec" stroke="#e7bd72"/>
+    <text x="774" y="259" class="box-title">Phantom wallet</text>
+    <text x="774" y="290" class="body">User reviews and signs</text>
+    <text x="774" y="317" class="small">Devnet transaction</text>
+  </g>
+  <g>
+    <rect class="card" x="405" y="535" width="270" height="145" rx="18" fill="#effaf6" stroke="#68bfa2"/>
+    <text x="431" y="578" class="box-title">Vercel API</text>
+    <text x="431" y="610" class="body">Checks signer, program, ID and digest</text>
+    <text x="431" y="638" class="small">Publishes only after proof verification</text>
+  </g>
+  <g>
+    <rect class="card" x="748" y="565" width="228" height="128" rx="18" fill="#effaf6" stroke="#68bfa2"/>
+    <text x="774" y="606" class="box-title">Neon Postgres</text>
+    <text x="774" y="637" class="body">VIN + report content</text>
+    <text x="774" y="664" class="small">Searchable application records</text>
+  </g>
+  <g>
+    <rect class="card" x="78" y="579" width="245" height="126" rx="18" fill="#f7f8ff" stroke="#9ba9fa"/>
+    <text x="104" y="620" class="box-title">Buyer</text>
+    <text x="104" y="651" class="body">Searches a VIN without sign-in</text>
+    <text x="104" y="678" class="small">Reviews available sources and dates</text>
+  </g>
+  <g>
+    <rect class="card" x="1080" y="235" width="442" height="176" rx="18" fill="#fff" stroke="#8b9af3"/>
+    <text x="1110" y="279" class="box-title">AutoTrace Anchor / Rust program</text>
+    <text x="1110" y="313" class="body">anchor_report instruction</text>
+    <text x="1110" y="343" class="body">Creates one PDA per issuer + record ID</text>
+    <text x="1110" y="375" class="small">No instruction to edit an existing proof</text>
+  </g>
+  <g>
+    <rect class="card" x="1080" y="490" width="442" height="174" rx="18" fill="#fff" stroke="#8b9af3"/>
+    <text x="1110" y="534" class="box-title">Proof PDA</text>
+    <text x="1110" y="568" class="body">Issuer wallet · record ID · 32-byte digest</text>
+    <text x="1110" y="598" class="body">Solana timestamp · bump</text>
+    <text x="1110" y="630" class="small">No VIN, plate, report number, text or PDF</text>
+  </g>
+  <text x="1079" y="737" class="small">The digest can reveal later changes;</text>
+  <text x="1079" y="760" class="small">it does not prove the report was true.</text>
+
+  <path class="edge" d="M323 298 H405" stroke="#5268e8" marker-end="url(#arrow-blue)"/>
+  <text x="333" y="282" class="small">report</text>
+  <path class="edge" d="M675 304 H748" stroke="#d6851f" marker-end="url(#arrow-amber)"/>
+  <text x="682" y="288" class="small">sign request</text>
+  <path class="edge" d="M976 280 H1080" stroke="#d6851f" marker-end="url(#arrow-amber)"/>
+  <text x="987" y="263" class="small">signed transaction</text>
+  <path class="edge" d="M1301 411 V490" stroke="#5268e8" marker-end="url(#arrow-blue)"/>
+  <text x="1318" y="456" class="small">writes digest</text>
+  <path class="edge" d="M1080 577 C1018 577 1018 608 976 608" stroke="#159570" marker-start="url(#arrow-green)" marker-end="url(#arrow-green)"/>
+  <text x="985" y="553" class="small">Devnet RPC verification</text>
+  <path class="edge" d="M675 590 H748" stroke="#159570" marker-end="url(#arrow-green)"/>
+  <path class="edge" d="M748 645 H675" stroke="#159570" marker-end="url(#arrow-green)"/>
+  <text x="680" y="575" class="small">save / read report</text>
+  <path class="edge" d="M540 412 V535" stroke="#159570" marker-start="url(#arrow-green)" marker-end="url(#arrow-green)"/>
+  <text x="551" y="483" class="small">API request / response</text>
+  <path class="edge" d="M323 610 C356 568 360 454 405 390" stroke="#5268e8" marker-end="url(#arrow-blue)"/>
+  <text x="329" y="526" class="small">VIN search</text>
+  <path class="edge" d="M405 400 C368 495 365 600 323 657" stroke="#5268e8" marker-end="url(#arrow-blue)"/>
+  <text x="326" y="714" class="small">history response</text>
+  <text x="64" y="818" class="small">Demo flow uses fictional records and Solana Devnet. It is not connected to real insurers or vehicle-history databases.</text>
+</svg>

@@ -1,5 +1,7 @@
 # AutoTrace — Verifiable Vehicle History
 
+![AutoTrace logo](docs/assets/autotrace-logo.svg)
+
 **AutoTrace helps a used-car buyer check where a vehicle-history report came from and whether its contents still match a tamper-evident proof.**
 
 A buyer may find an inspection PDF in a listing, but the document alone does not make its issuer or revision history independently verifiable. Accident, insurance, inspection, and repair records also live in separate places. AutoTrace demonstrates a shared vehicle-history workflow where institutions submit sourced records and a Solana proof makes later changes detectable.
@@ -68,6 +70,40 @@ A hash does **not** prove that a report was truthful when it was created. It pro
 - **Solana program:** [View the AutoTrace program on Devnet Explorer](https://explorer.solana.com/address/DdgCkKAxxCm6jAy5bss4mkCq9djBw9KNHDaqxjmT7ChV?cluster=devnet)
 - **Deployment transaction:** [View on Solana Explorer](https://explorer.solana.com/tx/5AqvfXM4LdZFPoJ37P6ixcSnkVVCj6TfCXMfPw6Wsz6bFiEj31GpJ1s4wE9pPtgRJPFgsAAzt2ecwsBYnt9gt9w2?cluster=devnet)
 - **Backend health:** [Check the production API](https://autotrace-alpha.vercel.app/api/health). A healthy response currently reports `mode: "vercel-postgres"` and `chainRequired: true`.
+
+## Demo video
+
+[Watch “AutoTrace | Verify the Record” on HeyGen](https://app.heygen.com/videos/autotrace-verify-the-record-1eb0b82544c84fdca5b474380d37b740)
+
+The hackathon submission checklist requests a publicly accessible video under three minutes on YouTube or Loom. This is the supplied HeyGen preview link; confirm that judges can open it without signing in, and publish a YouTube or Loom copy if the submission form requires one of those hosts.
+
+## Architecture
+
+The application keeps report content in the web application database and anchors only a salted digest, random record ID, issuer wallet, and timestamp in a Solana PDA. The buyer can search records without a wallet; an approved institution signs the anchoring transaction with Phantom, and the server checks the successful Devnet transaction before publishing the report.
+
+![AutoTrace off-chain and on-chain architecture](docs/assets/autotrace-architecture.svg)
+
+- [Open the editable Excalidraw source](docs/assets/autotrace-architecture.excalidraw)
+- [AutoTrace logo (SVG)](docs/assets/autotrace-logo.svg)
+
+## Submission visuals
+
+The following screenshot is from the live institution workflow. It shows the AutoTrace program transaction verified by the server and the report published. The linked Explorer transaction is independently inspectable on Devnet.
+
+![Live app showing a verified Solana Devnet proof and published report](docs/screenshots/devnet-report-published.png)
+
+## Technical implementation map
+
+| Review area | Source reference | What it demonstrates |
+| --- | --- | --- |
+| Custom Solana program | [`programs/autotrace_registry/src/lib.rs`](programs/autotrace_registry/src/lib.rs#L10-L32) | The `anchor_report` instruction creates an immutable report proof; the account and PDA constraints are defined at [lines 36–67](programs/autotrace_registry/src/lib.rs#L36-L67). |
+| Wallet-signed submission | [`index.html`](index.html#L87-L91) | Institution report submission, client-side digest/proof preparation, Phantom transaction flow, and publication response UI. |
+| Server-side chain verification | [`api/[...path].js`](api/%5B...path%5D.js#L111-L125) | Re-fetches the Devnet transaction and checks success, AutoTrace program ID, instruction bytes, and signer. |
+| Authorized report publication | [`api/[...path].js`](api/%5B...path%5D.js#L174-L184) | Requires an approved institution session, checks role-allowed report types and digest consistency, then persists the verified report. |
+| Public VIN search | [`api/[...path].js`](api/%5B...path%5D.js#L171-L173) | Returns the available vehicle-history records for a 17-character VIN. |
+| Hosted persistence | [`api/[...path].js`](api/%5B...path%5D.js#L13-L36) | Initializes the Neon Postgres schema used for institutions, accounts, sessions, applications, and records. |
+
+These references identify the project's implementation areas; they do not assert eligibility for a particular bounty. Match them to the final bounty descriptions and submission requirements.
 
 ### Verified end-to-end Devnet report
 

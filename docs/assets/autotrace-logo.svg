@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img" aria-labelledby="title desc">
+  <title id="title">AutoTrace mark</title>
+  <desc id="desc">A white letter A in a rounded blue square.</desc>
+  <rect x="8" y="8" width="144" height="144" rx="34" fill="#5268e8"/>
+  <path d="M80 37 43 123h19l8-20h21l8 20h19L91 37H80Zm0 24 10 27H70l10-27Z" fill="#fff"/>
+</svg>

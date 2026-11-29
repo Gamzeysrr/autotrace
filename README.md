@@ -92,6 +92,10 @@ The following screenshot is from the live institution workflow. It shows the Aut
 
 ![Live app showing a verified Solana Devnet proof and published report](docs/screenshots/devnet-report-published.png)
 
+![Public VIN search and vehicle history view](docs/screenshots/vehicle-history-search.png)
+
+![Multi-source vehicle timeline with a review alert](docs/screenshots/multi-source-review-alert.png)
+
 ## Technical implementation map
 
 | Review area | Source reference | What it demonstrates |

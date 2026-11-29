@@ -69,6 +69,20 @@ A hash does **not** prove that a report was truthful when it was created. It pro
 - **Deployment transaction:** [View on Solana Explorer](https://explorer.solana.com/tx/5AqvfXM4LdZFPoJ37P6ixcSnkVVCj6TfCXMfPw6Wsz6bFiEj31GpJ1s4wE9pPtgRJPFgsAAzt2ecwsBYnt9gt9w2?cluster=devnet)
 - **Backend health:** [Check the production API](https://autotrace-alpha.vercel.app/api/health). A healthy response currently reports `mode: "vercel-postgres"` and `chainRequired: true`.
 
+### Verified end-to-end Devnet report
+
+This fictional demonstration report was submitted through the live institution workflow, signed in Phantom, verified by the AutoTrace backend, and then found in the public VIN search:
+
+- **Scenario VIN:** `ATX26HCK000000001` (fictional; not a real vehicle)
+- **Issuer:** Horizon Insurance (sample institution)
+- **Report number:** `AT-INS-DEVNET-20261129-01`
+- **On-chain instruction:** `anchor_report` on the AutoTrace program
+- **Program ID:** `DdgCkKAxxCm6jAy5bss4mkCq9djBw9KNHDaqxjmT7ChV`
+- **Transaction:** [Verify the successful Devnet transaction](https://explorer.solana.com/tx/4ffxJQ25nt99QWFtMhF9u9FZ2LC3jxkWQSJ5b9RXAuiE79RpzuA8VpTS7rpbLcSryZhJamrUDa98uF2TmT4PRY65?cluster=devnet)
+- **Result:** Solana Devnet RPC returned a successful transaction (`meta.err: null`); the AutoTrace app verified the proof and published the report for VIN search.
+
+Only the report record ID and salted SHA-256 digest are stored on-chain. The VIN and report summary remain in the application database. This is a synthetic MVP scenario on Devnet; it does not represent a real insurer, claim, vehicle, or Mainnet deployment. A hash proves that data matches its recorded digest, not that the original report is factually true.
+
 ### Try the demo
 
 **Public reviewer account** — use this to review and approve fictional institution applications:
